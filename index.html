@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Jewelry</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Luna Jewelry</div>
+
+    <nav>
+        <a href="#home">Головна</a>
+        <a href="#products">Прикраси</a>
+        <a href="#news">Новини</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+
+    <button 
+class="register-btn"
+id="registerBtn"
+onclick="openRegister()">
+    Зареєструватись
+    </button>
+
+    <button class="cart-btn" onclick="openCart()">
+    Кошик <span id="cartCount">0</span>
+</button>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Пошук прикрас...">
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Магазин стильних прикрас</h1>
+        <p>Каблучки, сережки, браслети</p>
+
+        <button onclick="scrollToProducts()">
+            Переглянути товари
+        </button>
+    </div>
+</section>
+
+<section id="products">
+
+    <h2>Наші прикраси</h2>
+
+<h2>Нова колекція "Sakura Blossom"</h2>
+
+<div class="new-collection"></div>
+
+    <div class="filters">
+        <button onclick="filterProducts('all')">Усі</button>
+
+        <button onclick="filterProducts('ring')">
+            Каблучки
+        </button>
+
+        <button onclick="filterProducts('earrings')">
+            Сережки
+        </button>
+
+        <button onclick="filterProducts('bracelet')">
+            Браслети
+        </button>
+
+        <button onclick="sortByPrice()">
+            Сортувати за ціною
+        </button>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+</section>
+
+<section id="news">
+
+    <h2>Новини магазину</h2>
+
+    <div class="news" id="newsList"></div>
+
+</section>
+
+<div class="subscribe" id="subscribeBox">
+
+    <h3>Підписка на новини</h3>
+
+    <p>
+        Бажаєте отримувати новини та знижки?
+    </p>
+
+    <button class="accept" onclick="acceptSubscribe()">
+        Прийняти
+    </button>
+
+    <button onclick="closeSubscribe()">
+        Відхилити
+    </button>
+
+</div>
+
+<div class="modal" id="adModal">
+
+    <div class="modal-content">
+
+        <h2>Реклама</h2>
+
+        <p>
+            Знижка 20% на срібні прикраси!
+        </p>
+
+        <p>
+            Закриття через
+            <span id="timer">5</span>
+            сек.
+        </p>
+
+        <button id="closeAd" disabled onclick="closeAd()">
+            Закрити
+        </button>
+
+    </div>
+
+</div>
+
+<button id="toTop" onclick="scrollToTop()">
+    ↑
+</button>
+
+
+<div class="register-modal" id="registerModal">
+
+    <div class="register-content">
+
+        <h2>Реєстрація</h2>
+
+        <input type="text"
+        id="firstName"
+        placeholder="Ім'я">
+
+        <input type="text"
+        id="lastName"
+        placeholder="Прізвище">
+
+        <input type="text"
+        id="phone"
+        placeholder="Номер телефону">
+
+        <button onclick="registerUser()">
+            Зареєструватись
+        </button>
+
+        <button class="close-register"
+        onclick="closeRegister()">
+
+            Закрити
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+
+<div class="thanks-modal" id="thanksModal">
+
+    <div class="thanks-content">
+
+        <h2>Дякуємо за реєстрацію!</h2>
+
+        <p>
+            Ми будемо повідомляти вам про нові колекції.
+        </p>
+
+        <button onclick="closeThanks()">
+            Закрити
+        </button>
+
+    </div>
+
+</div>
+
+<div class="profile-box" id="profileBox">
+
+    <h3>Ваш профіль</h3>
+
+    <p id="profileName"></p>
+
+    <p id="profilePhone"></p>
+
+</div>
+
+<div class="cart-modal" id="cartModal">
+
+    <div class="cart-content">
+
+        <h2>Кошик</h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="cartTotal">Разом: 0 грн</h3>
+
+        <button onclick="closeCart()">
+            Закрити
+        </button>
+
+    </div>
+
+</div>
+
+<footer id="contacts">
+
+    <p>Luna Jewelry © 2026</p>
+
+    <p>
+        Телефон: +380991234567
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
